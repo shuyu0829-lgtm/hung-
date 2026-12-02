@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>測出屬於你的開運植物｜一分鐘居家開運互動測驗</title>
+  <!-- 引入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入 Google Fonts: Noto Sans TC 與 Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F5',
+            forest: '#8DB27C',
+            sage: '#445A46',
+            sageLight: '#EBF1ED',
+            gold: '#D4A373',
+            goldLight: '#F9F3EC',
+            charcoal: '#2C3333'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -5px rgba(45, 74, 62, 0.08)',
+            'card': '0 4px 20px -2px rgba(45, 74, 62, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #2C3333;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 淡入上移動畫 */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in-up {
+      animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* 脈衝呼吸動畫 (載入畫面用) */
+    @keyframes pulseLeaf {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.08) rotate(3deg); }
+    }
+
+    .animate-leaf {
+      animation: pulseLeaf 1.5s ease-in-out infinite;
+    }
+
+    /* 自訂選項卡片互動效果 */
+    .option-card {
+      transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .option-card:hover {
+      transform: translateY(-2px);
+      border-color: #6B8E78;
+    }
+    .option-card:active {
+      transform: scale(0.98);
+    }
+    .option-card.selected {
+      background-color: #EBF1ED;
+      border-color: #2D4A3E;
+      box-shadow: 0 4px 12px rgba(45, 74, 62, 0.12);
+    }
+
+    /* 隱藏捲軸但保留功能 */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-sage selection:text-white">
+
+<!-- 頂部品牌導覽列 -->
+<header class="w-full py-4 px-6 flex justify-between items-center max-w-3xl mx-auto">
+  <div class="flex items-center gap-2 cursor-pointer" onclick="resetQuiz()">
+    <div class="w-8 h-8 rounded-full bg-forest flex items-center justify-center text-white shadow-sm">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+      </svg>
+    </div>
+    <span class="font-bold text-forest tracking-wide text-sm sm:text-base">植癒風水實驗室</span>
+  </div>
+  <span class="text-xs font-medium text-sage bg-sageLight px-3 py-1 rounded-full">1分鐘互動診斷</span>
+</header>
+
+<!-- 主要內容容器 -->
+<main class="flex-grow flex items-center justify-center px-4 py-6 sm:py-10">
+  <div class="w-full max-w-2xl">
+
+    <!-- ==================== 1. 首頁 (Landing View) ==================== -->
+    <section id="landing-view" class="bg-white rounded-3xl p-7 sm:p-12 shadow-soft border border-stone-100 text-center animate-fade-in-up">
+      <!-- 主視覺植物插畫 -->
+      <div class="w-28 h-28 mx-auto mb-6 bg-sageLight rounded-full flex items-center justify-center relative">
+        <div class="absolute -top-1 -right-1 w-7 h-7 bg-goldLight rounded-full flex items-center justify-center text-gold text-sm shadow-sm">✨</div>
+        <svg class="w-16 h-16 text-forest" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- 花盆 -->
+          <path d="M20 42H44L41 56C40.7 57.7 39.2 59 37.5 59H26.5C24.8 59 23.3 57.7 23 56L20 42Z" fill="#D4A373"/>
+          <rect x="18" y="38" width="28" height="5" rx="2.5" fill="#C28E5C"/>
+          <!-- 植物葉片 -->
+          <path d="M32 38V20" stroke="#2D4A3E" stroke-width="3" stroke-linecap="round"/>
+          <path d="M32 28C24 28 19 22 19 15C26 15 32 20 32 28Z" fill="#6B8E78"/>
+          <path d="M32 24C40 24 46 18 46 11C39 11 32 16 32 24Z" fill="#2D4A3E"/>
+          <path d="M32 18C27 12 28 6 32 4C36 6 37 12 32 18Z" fill="#84A98C"/>
+        </svg>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl font-bold text-forest tracking-tight mb-4 leading-snug">
+        測出屬於你的開運植物
+      </h1>
+
+      <p class="text-stone-600 text-sm sm:text-base leading-relaxed max-w-lg mx-auto mb-7">
+        1分鐘居家風水 × 科學養護交叉診斷，找出最適合你家光線、格局且 <span class="text-forest font-semibold underline decoration-gold decoration-2 underline-offset-4">100% 寵物友善</span> 的命定植栽。
+      </p>
+
+      <!-- 特色標籤 -->
+      <div class="flex flex-wrap justify-center gap-2 mb-9">
+        <span class="px-3.5 py-1.5 bg-cream text-forest text-xs sm:text-sm font-medium rounded-full border border-stone-200">
+          🌿 #居家風水化煞
+        </span>
+        <span class="px-3.5 py-1.5 bg-cream text-forest text-xs sm:text-sm font-medium rounded-full border border-stone-200">
+          🐾 #毛孩安全過濾
+        </span>
+        <span class="px-3.5 py-1.5 bg-cream text-forest text-xs sm:text-sm font-medium rounded-full border border-stone-200">
+          💧 #植物殺手救星
+        </span>
+      </div>
+
+      <!-- 開始測驗按鈕 -->
+      <button onclick="startQuiz()" class="w-full sm:w-auto px-10 py-4 bg-forest hover:bg-[#22382F] text-white font-bold rounded-2xl shadow-lg shadow-forest/20 transition-all duration-200 transform hover:-translate-y-0.5 active:scale-95 text-base sm:text-lg flex items-center justify-center gap-2 mx-auto">
+        <span>開始免費測驗</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+        </svg>
+      </button>
+      <p class="text-xs text-stone-400 mt-4">共 5 道直覺題目・精準匹配 14 種開運室內植栽</p>
+    </section>
+
+    <!-- ==================== 2. 測驗進行頁 (Quiz View) ==================== -->
+    <section id="quiz-view" class="hidden bg-white rounded-3xl p-6 sm:p-10 shadow-soft border border-stone-100">
+      <!-- 頂部進度列與返回按鈕 -->
+      <div class="mb-6">
+        <div class="flex justify-between items-center mb-2.5">
+          <button id="prev-btn" onclick="prevQuestion()" class="text-sm text-stone-500 hover:text-forest flex items-center gap-1 py-1 px-2 rounded-lg hover:bg-stone-100 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+            </svg>
+            <span>上一題</span>
+          </button>
+          <span id="step-indicator" class="text-xs font-bold text-forest bg-sageLight px-3 py-1 rounded-full">
+            第 1 / 5 題
+          </span>
+        </div>
+        <!-- 進度條 -->
+        <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-forest transition-all duration-300 ease-out rounded-full" style="width: 20%;"></div>
+        </div>
+      </div>
+
+      <!-- 題目內容容器 (動態渲染) -->
+      <div id="question-container" class="animate-fade-in-up">
+        <div class="mb-2">
+          <span id="question-tag" class="text-xs font-bold tracking-wider text-gold uppercase">【開運核心】</span>
+        </div>
+        <h2 id="question-title" class="text-xl sm:text-2xl font-bold text-forest mb-2 leading-snug">
+          你最近最想為生活注入哪種能量？
+        </h2>
+        <p id="question-subtitle" class="text-xs sm:text-sm text-stone-500 mb-6">
+          請選擇最符合你現階段期待的一項
+        </p>
+
+        <!-- 選項列表 -->
+        <div id="options-list" class="space-y-3">
+          <!-- 由 JS 動態產生選項 -->
+        </div>
+
+        <!-- 第 5 題複選確認按鈕 -->
+        <div id="submit-quiz-wrapper" class="hidden mt-7">
+          <button id="submit-quiz-btn" onclick="calculateResult()" disabled class="w-full py-4 bg-forest disabled:bg-stone-300 text-white font-bold rounded-2xl shadow-md transition-all duration-200 flex items-center justify-center gap-2 text-base">
+            <span>查看我的命定開運植物</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 分析過場動畫 (Analyzing View) ==================== -->
+    <section id="analyzing-view" class="hidden bg-white rounded-3xl p-10 sm:p-16 shadow-soft border border-stone-100 text-center">
+      <div class="w-20 h-20 mx-auto mb-6 bg-sageLight rounded-full flex items-center justify-center animate-leaf">
+        <svg class="w-10 h-10 text-forest" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+        </svg>
+      </div>
+      <h3 class="text-xl font-bold text-forest mb-2">正在進行居家風水與環境比對...</h3>
+      <p id="analyzing-text" class="text-sm text-stone-500">正在過濾寵物安全植物資料庫...</p>
+    </section>
+
+    <!-- ==================== 4. 測驗結果頁 (Result View) ==================== -->
+    <section id="result-view" class="hidden space-y-5 animate-fade-in-up">
+
+      <!-- 命定植栽主卡片 -->
+      <div class="bg-white rounded-3xl p-6 sm:p-9 shadow-soft border border-stone-100 relative overflow-hidden">
+        <!-- 頂部裝飾色帶 -->
+        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-forest via-sage to-gold"></div>
+
+        <!-- 寵物安全專屬徽章 (若有養寵則顯示) -->
+        <div id="pet-safe-banner" class="hidden mb-5 bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 flex items-start gap-3">
+          <span class="text-lg">🐾</span>
+          <div class="text-xs sm:text-sm text-emerald-900 leading-relaxed">
+            <strong class="font-bold">100% 毛孩無毒認證：</strong>已為您啟動安全濾網，自動排除對貓狗有毒的黃金葛、虎尾蘭、百合科等植物，請安心擺放！
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-6">
+          <!-- 動態植物圖片 / 插畫框 -->
+          <div id="result-plant-svg" class="w-32 h-32 sm:w-36 sm:h-36 shrink-0 bg-cream rounded-3xl border border-stone-100 flex items-center justify-center p-2 shadow-inner overflow-hidden">
+            <!-- 由 JS 注入對應植物圖片或 SVG -->
+          </div>
+
+          <div class="text-center sm:text-left flex-grow">
+            <div class="inline-block px-3 py-1 bg-goldLight text-amber-800 text-xs font-bold rounded-full mb-2">
+              ✨ 你的居家命定開運植物
+            </div>
+            <h2 id="result-plant-name" class="text-2xl sm:text-3xl font-bold text-forest mb-1">
+              植物名稱
+            </h2>
+            <p id="result-plant-alias" class="text-xs sm:text-sm text-stone-400 mb-3">
+              別稱 / 植物學名
+            </p>
+            <!-- 標籤列 -->
+            <div id="result-tags" class="flex flex-wrap justify-center sm:justify-start gap-1.5">
+              <!-- JS 動態產生標籤 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 專屬開運處方箋 -->
+        <div class="mt-7 bg-cream rounded-2xl p-5 border border-stone-200/70">
+          <h3 class="text-sm font-bold text-forest flex items-center gap-1.5 mb-2">
+            <span>📜</span>
+            <span>專屬開運處方箋</span>
+          </h3>
+          <p id="result-prescription" class="text-sm text-stone-700 leading-relaxed">
+            <!-- JS 動態組合診斷文案 -->
+          </p>
+        </div>
+
+        <!-- 黃金擺放與養護指南 (雙欄) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+          <div class="bg-sageLight/60 rounded-2xl p-4 border border-sage/20">
+            <div class="text-xs font-bold text-forest mb-1.5 flex items-center gap-1.5">
+              <span>🧭</span>
+              <span>風水開運擺法</span>
+            </div>
+            <p id="result-fengshui" class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+              <!-- JS 動態填入 -->
+            </p>
+          </div>
+
+          <div class="bg-goldLight/60 rounded-2xl p-4 border border-gold/20">
+            <div class="text-xs font-bold text-amber-900 mb-1.5 flex items-center gap-1.5">
+              <span>💧</span>
+              <span>懶人養護秘訣</span>
+            </div>
+            <p id="result-care" class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+              <!-- JS 動態填入 -->
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 備選推薦植栽卡片 -->
+      <div class="bg-white rounded-3xl p-6 shadow-card border border-stone-100">
+        <h3 class="text-sm font-bold text-forest mb-3 flex items-center gap-1.5">
+          <span>🌱</span>
+          <span>其他也適合你家的開運植栽（備選推薦）</span>
+        </h3>
+        <div id="runner-up-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- JS 動態填入次高分 2 款植物 -->
+        </div>
+      </div>
+
+      <!-- 底部操作按鈕 -->
+      <div class="flex flex-col sm:flex-row gap-3 pt-2">
+        <button onclick="copyResultText()" class="flex-1 py-4 px-6 bg-forest hover:bg-[#22382F] text-white font-bold rounded-2xl shadow-md transition-all flex items-center justify-center gap-2 active:scale-95">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+          </svg>
+          <span>複製測驗結果分享</span>
+        </button>
+        <button onclick="resetQuiz()" class="py-4 px-6 bg-white hover:bg-stone-50 text-forest font-bold rounded-2xl border border-stone-200 transition-all flex items-center justify-center gap-2 active:scale-95">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+          </svg>
+          <span>重新測驗</span>
+        </button>
+      </div>
+
+    </section>
+  </div>
+</main>
+
+<!-- 頁尾版權 -->
+<footer class="w-full py-5 text-center text-xs text-stone-400">
+  <p>© 2026 植癒風水實驗室｜結合傳統居家風水智慧與 ASPCA 寵物安全資料庫</p>
+</footer>
+
+<!-- 自訂 Toast 訊息提示框 (取代 alert) -->
+<div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-forest text-white px-5 py-3 rounded-full shadow-xl text-sm font-medium opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2 z-50">
+  <span id="toast-icon">✅</span>
+  <span id="toast-message">已複製測驗結果！</span>
+</div>
+
+<!-- ==================== JavaScript 邏輯與資料庫 ==================== -->
+<script>
+  // 1. 測驗題目設定 (共 5 題)
+  const questions = [
+    {
+      id: 'q1',
+      tag: '【開運核心】',
+      title: '你最近最想為生活注入哪種能量？',
+      subtitle: '決定植物的「葉型、色系與風水寓意」主軸',
+      multiple: false,
+      options: [
+        { value: 'wealth', label: 'A. 事業財運', desc: '業績長紅、升遷加薪、正偏財滾滾來', icon: '💰' },
+        { value: 'protection', label: 'B. 防小人／擋煞', desc: '遠離職場是非、化解口舌、穩固氣場', icon: '🛡️' },
+        { value: 'relax', label: 'C. 舒壓助眠', desc: '緩解焦慮、提升睡眠品質、打造療癒角落', icon: '🌙' },
+        { value: 'love', label: 'D. 人際桃花', desc: '吸引貴人相助、提升好人緣、戀愛運升溫', icon: '🌸' }
+      ]
+    },
+    {
+      id: 'q2',
+      tag: '【空間格局】',
+      title: '你預計擺放植物的角落，有哪種居家小缺陷？',
+      subtitle: '決定植物的「擺放機能與化煞特性」',
+      multiple: false,
+      options: [
+        { value: 'desk', label: 'A. 財位／辦公桌空蕩', desc: '氣場散渙、聚不住財氣或專注力', icon: '🖥️' },
+        { value: 'door', label: 'B. 開門見廁／穿堂煞', desc: '穢氣外洩或氣流直衝，容易漏財、犯小人', icon: '🚪' },
+        { value: 'beam', label: 'C. 樑下／尖角對沖', desc: '壓迫感重、思緒混亂、易感疲憊', icon: '📐' },
+        { value: 'small', label: 'D. 空間狹小／缺乏生氣', desc: '單純覺得房間冷冰冰，想增添柔和氛圍', icon: '🏠' }
+      ]
+    },
+    {
+      id: 'q3',
+      tag: '【環境光照】',
+      title: '那個角落的光線條件如何？',
+      subtitle: '決定植物能否健康存活的核心生理條件',
+      multiple: false,
+      options: [
+        { value: 'bright', label: 'A. 充足散射光', desc: '窗邊、陽台內側，每天有 4 小時以上明亮自然光', icon: '☀️' },
+        { value: 'medium', label: 'B. 室內微光／日光燈', desc: '離窗戶較遠的書桌、客廳角落，僅靠室內照明', icon: '💡' },
+        { value: 'dark', label: 'C. 無窗／陰暗處', desc: '浴室、玄關、無對外窗的套房', icon: '🌑' }
+      ]
+    },
+    {
+      id: 'q4',
+      tag: '【綠手指程度】',
+      title: '你自認是哪種植物照顧者？',
+      subtitle: '決定推薦植物的「耐旱度與容錯率」',
+      multiple: false,
+      options: [
+        { value: 'killer', label: 'A. 植物殺手／大忙人', desc: '常忘記澆水，需要「不理它也能活」的超強生命力', icon: '🌵' },
+        { value: 'casual', label: 'B. 佛系療癒派', desc: '週末有空才澆水，喜歡偶爾觀察葉片變化', icon: '🍃' },
+        { value: 'careful', label: 'C. 細心呵護派', desc: '願意每天噴水、修剪，享受照顧植物的儀式感', icon: '💦' }
+      ]
+    },
+    {
+      id: 'q5',
+      tag: '【安全濾網】',
+      title: '家中是否有同住的毛小孩？',
+      subtitle: '可複選貓狗；系統將自動過濾有毒植栽（若選無寵物則互斥）',
+      multiple: true,
+      options: [
+        { value: 'cat', label: 'A. 有貓主子', desc: '極度好奇、愛啃咬植物葉片', icon: '🐱' },
+        { value: 'dog', label: 'B. 有狗狗', desc: '活潑愛探索、可能會誤食落葉', icon: '🐶' },
+        { value: 'none', label: 'C. 無寵物', desc: '家中無毛孩，可安心選擇所有開運植物', icon: '✨' }
+      ]
+    }
+  ];
+
+  // 2. 完整 14 款室內開運植栽資料庫
+  const plantsDB = [
+    // --- 寵物友善安全組 (petSafe: true, 共 8 款) ---
+    {
+      id: 'peperomia',
+      name: '圓葉椒草',
+      img: '圓葉椒草_02.jpg',
+      alias: '碧玉 / 翡翠椒草 (Peperomia obtusifolia)',
+      petSafe: true,
+      svgType: 'round',
+      goals: ['wealth'],
+      spaces: ['desk', 'small'],
+      lights: ['medium', 'bright'],
+      careLevels: ['casual', 'killer'],
+      tags: ['#寵物100%無毒', '#桌面聚財神器', '#耐旱好照顧'],
+      fengshui: '葉片厚實圓潤如綠色硬幣，風水上象徵「聚財穩健」。體型小巧精緻，最適合擺放在辦公桌或書桌財位，能穩固工作專注力並守住正財。',
+      care: '光照：室內明亮散射光或日光燈即可。澆水：極度耐旱，等盆土完全乾透再澆水（約 7～10 天一次），切忌積水爛根。'
+    },
+    {
+      id: 'money_tree',
+      name: '發財樹',
+      img: '發財樹.jpg',
+      alias: '馬拉巴栗 / 瓜栗 (Pachira aquatica)',
+      petSafe: true,
+      svgType: 'tree',
+      goals: ['wealth'],
+      spaces: ['desk', 'door'],
+      lights: ['bright', 'medium'],
+      careLevels: ['killer', 'casual'],
+      tags: ['#寵物100%無毒', '#經典招財樹', '#植物殺手救星'],
+      fengshui: '掌狀複葉如五指張開抓財，象徵「五福臨門、財源廣進」。它是極少數對貓狗完全無毒的傳統招財大將，擺放於客廳明財位或玄關處效果最佳。',
+      care: '光照：喜歡明亮散射光，避免夏季烈日直射。澆水：樹幹能儲存水分，非常耐旱，約 10～14 天澆透一次即可。'
+    },
+    {
+      id: 'ponytail_palm',
+      name: '酒瓶蘭',
+      img: '酒盆蘭.jpg',
+      alias: '象腿樹 (Beaucarnea recurvata)',
+      petSafe: true,
+      svgType: 'palm',
+      goals: ['protection'],
+      spaces: ['beam', 'desk'],
+      lights: ['bright', 'medium'],
+      careLevels: ['killer', 'casual'],
+      tags: ['#寵物100%無毒', '#葫蘆納福化煞', '#極致耐旱王'],
+      fengshui: '底座膨大圓潤宛如風水寶物「葫蘆」，能收煞納福、穩固氣場；細長柔美下垂的葉片能有效柔化橫樑壓頂與牆面尖角的銳氣，化解職場口舌是非。',
+      care: '光照：喜歡明亮光線，窗邊最佳。澆水：膨大基部能儲水，忘記澆水一個月也死不了！土乾透後再一次澆透即可。'
+    },
+    {
+      id: 'parlor_palm',
+      name: '袖珍椰子',
+      img: '袖珍椰子_02.jpg',
+      alias: '矮棕櫚 (Chamaedorea elegans)',
+      petSafe: true,
+      svgType: 'palm',
+      goals: ['protection', 'relax'],
+      spaces: ['door', 'small'],
+      lights: ['medium', 'dark'],
+      careLevels: ['casual', 'careful'],
+      tags: ['#寵物100%無毒', '#耐陰化煞屏障', '#天然空氣清淨機'],
+      fengshui: '優雅的羽狀葉片能形成天然的綠色屏障，適合擺放在「開門見廁」或玄關處阻隔穢氣與穿堂煞；同時具備優異的除甲醛與淨化空氣能力。',
+      care: '光照：極耐陰，室內微光或無窗浴室（偶爾補光）皆可適應。澆水：喜歡微濕環境，土表微乾時澆水，偶爾對葉面噴水更翠綠。'
+    },
+    {
+      id: 'boston_fern',
+      name: '波士頓腎蕨',
+      img: '波士頓腎蕨_01.jpg',
+      alias: '蜈蚣草 (Nephrolepis exaltata)',
+      petSafe: true,
+      svgType: 'fern',
+      goals: ['relax'],
+      spaces: ['beam', 'small', 'door'],
+      lights: ['medium', 'dark'],
+      careLevels: ['careful', 'casual'],
+      tags: ['#寵物100%無毒', '#天然加濕器', '#舒壓療癒首選'],
+      fengshui: '蓬鬆垂墜的翠綠葉片視覺上極度療癒，能化解空間壓迫感與壓樑煞。每小時能蒸散大量水氣，是天然的「生物加濕器」，有助於放鬆緊繃神經、提升睡眠品質。',
+      care: '光照：耐陰性佳，忌強光直射。澆水：喜歡濕潤環境，土表一乾就要澆水，非常適合放在浴室或冷氣房內並定期噴霧保濕。'
+    },
+    {
+      id: 'catnip_balm',
+      name: '檸檬香蜂草／貓薄荷',
+      img: '貓薄荷.jpeg',
+      alias: '香草療癒小盆栽 (Melissa officinalis / Nepeta)',
+      petSafe: true,
+      svgType: 'heart',
+      goals: ['relax'],
+      spaces: ['desk', 'small'],
+      lights: ['bright'],
+      careLevels: ['careful'],
+      tags: ['#貓咪最愛', '#天然助眠香氛', '#舒緩焦慮'],
+      fengshui: '輕觸葉片即散發清新的天然草本檸檬香氣，在芳香風水學中能驅散負能量、鎮定情緒助眠；若家有貓主子，還能讓貓咪啃咬紓壓，人貓共好！',
+      care: '光照：需要充足散射光（窗邊或陽台內側）香氣才會濃郁。澆水：喜水但怕積水，觀察土表乾燥或葉片微軟時就需澆水。'
+    },
+    {
+      id: 'fittonia',
+      name: '紅網紋草',
+      img: '紅網紋草.jpg',
+      alias: '粉紅佳人 / 費通尼草 (Fittonia albivenis)',
+      petSafe: true,
+      svgType: 'heart',
+      goals: ['love'],
+      spaces: ['desk', 'small'],
+      lights: ['medium', 'dark'],
+      careLevels: ['careful', 'casual'],
+      tags: ['#寵物100%無毒', '#招貴人好人緣', '#精緻迷你盆栽'],
+      fengshui: '葉脈呈現浪漫的粉紅或銀白網狀紋路，精緻如藝術品，在風水上能活絡停滯的人際氣場，為你招來職場貴人與好人緣，讓冷冰冰的角落瞬間充滿生氣。',
+      care: '光照：耐陰性極強，室內日光燈即可生長良好。澆水：缺水時葉片會立刻「裝死」垂軟，此時馬上澆水數小時內就會奇蹟般恢復挺立！'
+    },
+    {
+      id: 'hoya_kerrii',
+      name: '心葉毬蘭／愛心榕',
+      img: '心葉毬蘭愛心榕.jpg',
+      alias: '愛心葉多肉 (Hoya kerrii)',
+      petSafe: true,
+      svgType: 'heart',
+      goals: ['love', 'wealth'],
+      spaces: ['small', 'desk'],
+      lights: ['bright', 'medium'],
+      careLevels: ['killer', 'casual'],
+      tags: ['#寵物100%無毒', '#戀愛桃花運', '#懶人多肉首選'],
+      fengshui: '天然呈現完美愛心形狀的厚實葉片，直接對應「戀愛桃花運與圓滿人際關係」；厚實儲水的葉肉同時具備聚氣效果，擺在床頭櫃或書桌超吸睛。',
+      care: '光照：明亮散射光最佳。澆水：多肉質地非常耐旱，約 10～14 天等土壤完全乾燥再澆水即可，過度澆水反而容易爛葉。'
+    },
+
+    // --- 無寵物進階經典風水組 (petSafe: false, 共 6 款) ---
+    {
+      id: 'pothos',
+      name: '黃金葛',
+      img: '白泉黃金葛-3.jpg',
+      alias: '萬年青 / 綠蘿 (Epipremnum aureum)',
+      petSafe: false,
+      svgType: 'fern',
+      goals: ['wealth'],
+      spaces: ['door', 'small'],
+      lights: ['dark', 'medium'],
+      careLevels: ['killer', 'casual'],
+      tags: ['#無窗陰暗救星', '#遇水則發', '#廁所化煞首選'],
+      fengshui: '「遇水則發」的代表植物！生命力極度頑強，最適合擺放在採光不佳的「開門見廁」或無窗玄關，能強力吸納穢氣並轉化為流動的財氣。',
+      care: '光照：極度耐陰，無窗室內僅靠燈光也能存活。澆水：土培約一週澆一次，甚至可直接水培，定期換水就能長得茂盛。'
+    },
+    {
+      id: 'zz_plant',
+      name: '金錢樹',
+      img: '金錢樹_02.jpg',
+      alias: '美鐵芋 / 龍鳳木 (Zamioculcas zamiifolia)',
+      petSafe: false,
+      svgType: 'tree',
+      goals: ['wealth'],
+      spaces: ['desk', 'door'],
+      lights: ['medium', 'dark'],
+      careLevels: ['killer'],
+      tags: ['#財源滾滾', '#終極耐旱植物', '#辦公室招財王'],
+      fengshui: '羽狀複葉厚實油亮，宛如一串串古代銅錢向上生長，寓意「財源滾滾、節節高升」。適合擺放於辦公桌左側（青龍位）或客廳財位。',
+      care: '光照：耐陰性極佳，室內微光處即可。澆水：地下有肥大塊莖儲水，超級耐旱，約 2～3 週澆一次水即可，寧乾勿濕。'
+    },
+    {
+      id: 'snake_plant',
+      name: '短葉虎尾蘭',
+      img: '短葉虎尾蘭.jpg',
+      alias: '千歲蘭 / 虎皮蘭 (Dracaena trifasciata)',
+      petSafe: false,
+      svgType: 'sword',
+      goals: ['protection'],
+      spaces: ['beam', 'door', 'desk'],
+      lights: ['dark', 'medium', 'bright'],
+      careLevels: ['killer'],
+      tags: ['#斬小人神器', '#夜間釋放氧氣', '#無窗耐陰王'],
+      fengshui: '葉片堅硬挺拔如寶劍，風水上公認為「斬小人、擋煞氣」第一名！特別的是它在夜間會吸收二氧化碳並釋放氧氣，放臥室化壓樑煞也非常適合。',
+      care: '光照：從明亮窗邊到無窗陰暗處都能適應。澆水：沙漠多肉植物，一個月澆水 1～2 次即可，冬天甚至可以更少。'
+    },
+    {
+      id: 'cactus',
+      name: '迷你仙人掌（金琥／緋牡丹）',
+      img: '迷你仙人掌金琥緋牡丹.jpeg',
+      alias: '防小人仙人掌 (Cactaceae)',
+      petSafe: false,
+      svgType: 'cactus',
+      goals: ['protection'],
+      spaces: ['desk'],
+      lights: ['bright'],
+      careLevels: ['killer'],
+      tags: ['#職場防小人', '#化解口舌是非', '#陽光小盆栽'],
+      fengshui: '帶刺植物在風水上專克職場小人、爛桃花與口舌是非。⚠️切記不可放臥室或正財位（會刺走財氣），最適合放在辦公桌防小人方位或窗台邊。',
+      care: '光照：需要充足光照（窗邊或日照充足處）才不會徒長變形。澆水：極耐旱，約 2～3 週澆透一次即可。'
+    },
+    {
+      id: 'peace_lily',
+      name: '白鶴芋',
+      img: '白鶴芋.jpg',
+      alias: '一帆風順 (Spathiphyllum)',
+      petSafe: false,
+      svgType: 'flower',
+      goals: ['love', 'wealth'],
+      spaces: ['door', 'desk'],
+      lights: ['medium', 'dark'],
+      careLevels: ['casual', 'careful'],
+      tags: ['#一帆風順', '#招貴人好人緣', '#NASA淨化冠軍'],
+      fengshui: '純白優雅的佛焰苞花朵象徵「純潔人緣與事業一帆風順」，能化解人際衝突、招來貴人相助。同時是 NASA 認證頂級淨化植物，能有效去除廁所異味（氨氣）。',
+      care: '光照：耐陰性好，室內微光即可開花。澆水：喜濕潤，約 4～5 天澆水一次，葉片微垂時代表口渴，補水後很快恢復。'
+    },
+    {
+      id: 'english_ivy',
+      name: '常春藤',
+      img: '斑葉常春藤_01.jpg',
+      alias: '洋常春藤 (Hedera helix)',
+      petSafe: false,
+      svgType: 'fern',
+      goals: ['relax', 'protection'],
+      spaces: ['beam', 'small'],
+      lights: ['medium', 'bright'],
+      careLevels: ['casual'],
+      tags: ['#化解壓樑煞', '#吸附懸浮微粒', '#優雅垂墜感'],
+      fengshui: '自然垂墜生長的常綠藤蔓，能完美修飾橫樑帶來的壓迫感（壓樑煞），象徵「青春永駐、活力生生不息」，並能有效吸附室內懸浮微粒與黴菌。',
+      care: '光照：明亮散射光或室內日光燈皆可，忌高溫悶熱。澆水：土表微乾時澆透，保持環境通風良好會長得非常茂密。'
+    }
+  ];
+
+  // 3. 測驗狀態變數
+  let currentStep = 0;
+  let userAnswers = {
+    q1: null,
+    q2: null,
+    q3: null,
+    q4: null,
+    q5: []
+  };
+  let currentTopPlant = null;
+
+  // DOM 元素參照
+  const landingView = document.getElementById('landing-view');
+  const quizView = document.getElementById('quiz-view');
+  const analyzingView = document.getElementById('analyzing-view');
+  const resultView = document.getElementById('result-view');
+
+  // 4. 流程控制函式
+  function startQuiz() {
+    currentStep = 0;
+    userAnswers = { q1: null, q2: null, q3: null, q4: null, q5: [] };
+    landingView.classList.add('hidden');
+    resultView.classList.add('hidden');
+    quizView.classList.remove('hidden');
+    renderQuestion();
+  }
+
+  function resetQuiz() {
+    quizView.classList.add('hidden');
+    resultView.classList.add('hidden');
+    analyzingView.classList.add('hidden');
+    landingView.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function prevQuestion() {
+    if (currentStep > 0) {
+      currentStep--;
+      renderQuestion();
+    } else {
+      resetQuiz();
+    }
+  }
+
+  // 渲染當前題目與選項
+  function renderQuestion() {
+    const q = questions[currentStep];
+
+    document.getElementById('step-indicator').textContent = `第 ${currentStep + 1} / ${questions.length} 題`;
+    document.getElementById('progress-bar').style.width = `${((currentStep + 1) / questions.length) * 100}%`;
+
+    const container = document.getElementById('question-container');
+    container.classList.remove('animate-fade-in-up');
+    void container.offsetWidth;
+    container.classList.add('animate-fade-in-up');
+
+    document.getElementById('question-tag').textContent = q.tag;
+    document.getElementById('question-title').textContent = q.title;
+    document.getElementById('question-subtitle').textContent = q.subtitle;
+
+    const optionsList = document.getElementById('options-list');
+    optionsList.innerHTML = '';
+
+    const submitWrapper = document.getElementById('submit-quiz-wrapper');
+    if (q.multiple) {
+      submitWrapper.classList.remove('hidden');
+      updateSubmitButtonState();
+    } else {
+      submitWrapper.classList.add('hidden');
+    }
+
+    q.options.forEach(opt => {
+      const isSelected = q.multiple
+              ? userAnswers[q.id].includes(opt.value)
+              : userAnswers[q.id] === opt.value;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `option-card w-full text-left p-4 sm:p-5 rounded-2xl border-2 flex items-center gap-4 bg-white ${
+              isSelected ? 'selected border-forest bg-sageLight' : 'border-stone-100 hover:bg-stone-50/70'
+      }`;
+
+      btn.innerHTML = `
+        <div class="w-11 h-11 rounded-xl bg-cream flex items-center justify-center text-2xl shrink-0 border border-stone-100">
+          ${opt.icon}
+        </div>
+        <div class="flex-grow">
+          <div class="font-bold text-forest text-base sm:text-lg">${opt.label}</div>
+          <div class="text-xs sm:text-sm text-stone-500 mt-0.5">${opt.desc}</div>
+        </div>
+        <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 ${
+              isSelected ? 'border-forest bg-forest text-white' : 'border-stone-300'
+      }">
+          ${isSelected ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>' : ''}
+        </div>
+      `;
+
+      btn.onclick = () => handleOptionSelect(q, opt.value);
+      optionsList.appendChild(btn);
+    });
+  }
+
+  // 處理選項點擊
+  function handleOptionSelect(question, value) {
+    if (!question.multiple) {
+      userAnswers[question.id] = value;
+      renderQuestion();
+
+      setTimeout(() => {
+        if (currentStep < questions.length - 1) {
+          currentStep++;
+          renderQuestion();
+        }
+      }, 220);
+    } else {
+      let currentArr = [...userAnswers.q5];
+      if (value === 'none') {
+        currentArr = currentArr.includes('none') ? [] : ['none'];
+      } else {
+        currentArr = currentArr.filter(item => item !== 'none');
+        if (currentArr.includes(value)) {
+          currentArr = currentArr.filter(item => item !== value);
+        } else {
+          currentArr.push(value);
+        }
+      }
+      userAnswers.q5 = currentArr;
+      renderQuestion();
+    }
+  }
+
+  function updateSubmitButtonState() {
+    const btn = document.getElementById('submit-quiz-btn');
+    btn.disabled = userAnswers.q5.length === 0;
+  }
+
+  // 備用 SVG 插畫（圖片載入失敗時自動顯示）
+  function getPlantSVG(svgType) {
+    const icons = {
+      round: '<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none"><path d="M22 44H42L39.5 56H24.5L22 44Z" fill="#D4A373"/><circle cx="24" cy="28" r="9" fill="#6B8E78"/><circle cx="40" cy="28" r="9" fill="#445A46"/><circle cx="32" cy="20" r="10" fill="#8DB27C"/></svg>',
+      tree: '<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none"><path d="M22 44H42L39.5 56H24.5L22 44Z" fill="#D4A373"/><path d="M32 44V24" stroke="#7F5539" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="18" r="12" fill="#445A46"/><circle cx="23" cy="24" r="8" fill="#8DB27C"/><circle cx="41" cy="24" r="8" fill="#6B8E78"/></svg>',
+      palm: '<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none"><path d="M22 44H42L39.5 56H24.5L22 44Z" fill="#D4A373"/><ellipse cx="32" cy="40" rx="7" ry="5" fill="#9C6644"/><path d="M32 36C22 24 14 24 10 30" stroke="#445A46" stroke-width="3" stroke-linecap="round"/><path d="M32 36C42 24 50 24 54 30" stroke="#8DB27C" stroke-width="3" stroke-linecap="round"/><path d="M32 36V14" stroke="#6B8E78" stroke-width="3" stroke-linecap="round"/></svg>',
+      fern: '<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none"><path d="M22 44H42L39.5 56H24.5L22 44Z" fill="#D4A373"/><path d="M32 44C20 34 12 38 10 46" stroke="#8DB27C" stroke-width="3" stroke-linecap="round"/><path d="M32 44C44 34 52 38 54 46" stroke="#445A46" stroke-width="3" stroke-linecap="round"/><path d="M32 44C24 24 18 18 14 22" stroke="#6B8E78" stroke-width="3" stroke-linecap="round"/><path d="M32 44C40 24 46 18 50 22" stroke="#8DB27C" stroke-width="3" stroke-linecap="round"/></svg>',
+      sword: '<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none"><path d="M22 44H42L39.5 56H24.5L22 44Z" fill="#D4A373"/><path d="M24 44L20 16L28 44Z" fill="#445A46"/><path d="M32 44L32 10L36 44Z" fill="#8DB27C"/><path d="M40 44L44 18L36 44Z" fill="#6B8E78"/></svg>',
+      cactus: '<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none"><path d="M22 44H42L39.5 56H24.5L22 44Z" fill="#D4A373"/><rect x="26" y="18" width="12" height="26" rx="6" fill="#6B8E78"/><path d="M26 30H20V22" stroke="#445A46" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 28H44V20" stroke="#445A46" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      flower: '<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none"><path d="M22 44H42L39.5 56H24.5L22 44Z" fill="#D4A373"/><path d="M32 44C24 36 18 32 16 38C22 42 28 44 32 44Z" fill="#6B8E78"/><path d="M32 44C40 36 46 32 48 38C42 42 36 44 32 44Z" fill="#445A46"/><path d="M32 34C26 24 32 14 32 14C32 14 38 24 32 34Z" fill="#FFFFFF" stroke="#D4A373" stroke-width="1.5"/></svg>',
+      heart: '<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none"><path d="M22 44H42L39.5 56H24.5L22 44Z" fill="#D4A373"/><path d="M32 36C32 36 20 28 20 20C20 16 23.5 13 27 13C29.5 13 31.2 14.5 32 16.5C32.8 14.5 34.5 13 37 13C40.5 13 44 16 44 20C44 28 32 36 32 36Z" fill="#8DB27C"/></svg>'
+    };
+    return icons[svgType] || icons.round;
+  }
+
+  function getOptionLabel(qId, value) {
+    const q = questions.find(item => item.id === qId);
+    if (!q) return '';
+    const opt = q.options.find(o => o.value === value);
+    return opt ? opt.label.replace(/^[A-D]\.\s*/, '') : '';
+  }
+
+  // 5. 核心演算法：交叉比對與計分邏輯
+  function calculateResult() {
+    quizView.classList.add('hidden');
+    analyzingView.classList.remove('hidden');
+
+    const hasPet = userAnswers.q5.includes('cat') || userAnswers.q5.includes('dog');
+    const analyzingText = document.getElementById('analyzing-text');
+    analyzingText.textContent = hasPet
+            ? '🐾 偵測到家有毛孩！正在過濾所有對貓狗有毒的植物...'
+            : '🌿 正在比對居家空間格局與光線適應度...';
+
+    let candidates = plantsDB.filter(plant => hasPet ? plant.petSafe === true : true);
+
+    const scoredPlants = candidates.map(plant => {
+      let score = 0;
+
+      if (plant.goals.includes(userAnswers.q1)) {
+        score += 12;
+        if (plant.goals[0] === userAnswers.q1) score += 2;
+      }
+
+      if (plant.spaces.includes(userAnswers.q2)) {
+        score += 6;
+        if (plant.spaces[0] === userAnswers.q2) score += 1;
+      }
+
+      if (plant.lights.includes(userAnswers.q3)) {
+        score += 7;
+        if (userAnswers.q3 === 'dark' && plant.lights[0] === 'dark') {
+          score += 3;
+        }
+      } else if (userAnswers.q3 === 'dark' && !plant.lights.includes('dark')) {
+        score -= 5;
+      }
+
+      if (plant.careLevels.includes(userAnswers.q4)) {
+        score += 5;
+      } else if (userAnswers.q4 === 'killer' && !plant.careLevels.includes('killer')) {
+        score -= 3;
+      }
+
+      return { ...plant, score };
+    });
+
+    scoredPlants.sort((a, b) => b.score - a.score);
+
+    setTimeout(() => {
+      analyzingView.classList.add('hidden');
+      renderResult(scoredPlants, hasPet);
+      resultView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 850);
+  }
+
+  // 6. 渲染結果頁
+  function renderResult(scoredPlants, hasPet) {
+    const topPlant = scoredPlants[0];
+    currentTopPlant = topPlant;
+
+    const petBanner = document.getElementById('pet-safe-banner');
+    if (hasPet) {
+      petBanner.classList.remove('hidden');
+    } else {
+      petBanner.classList.add('hidden');
+    }
+
+    // 優先顯示 img 圖片，若載入失敗則退回 SVG
+    const svgBox = document.getElementById('result-plant-svg');
+    if (topPlant.img) {
+      svgBox.innerHTML = `<img src="${topPlant.img}" alt="${topPlant.name}" class="w-full h-full object-cover rounded-2xl" onerror="this.outerHTML = getPlantSVG('${topPlant.svgType}')">`;
+    } else {
+      svgBox.innerHTML = getPlantSVG(topPlant.svgType);
+    }
+
+    document.getElementById('result-plant-name').textContent = topPlant.name;
+    document.getElementById('result-plant-alias').textContent = topPlant.alias;
+
+    const tagsEl = document.getElementById('result-tags');
+    tagsEl.innerHTML = topPlant.tags.map(tag =>
+            `<span class="px-2.5 py-1 bg-sageLight text-forest text-xs font-medium rounded-full">${tag}</span>`
+    ).join('');
+
+    const goalText = getOptionLabel('q1', userAnswers.q1);
+    const spaceText = getOptionLabel('q2', userAnswers.q2);
+    const lightText = getOptionLabel('q3', userAnswers.q3);
+    const careText = getOptionLabel('q4', userAnswers.q4);
+
+    document.getElementById('result-prescription').textContent =
+            `針對你想要的「${goalText}」能量與「${spaceText}」格局，結合「${lightText}」與「${careText}」的生活節奏，為你匹配出最適合的「${topPlant.name}」。它能在不增加你照顧負擔的前提下，替空間注入穩定且正向的氣場。`;
+
+    document.getElementById('result-fengshui').textContent = topPlant.fengshui;
+    document.getElementById('result-care').textContent = topPlant.care;
+
+    // 備選推薦（取第 2、3 名）
+    const runnerUps = scoredPlants.slice(1, 3);
+    const runnerUpList = document.getElementById('runner-up-list');
+    runnerUpList.innerHTML = runnerUps.map(item => `
+      <div class="p-3.5 rounded-2xl bg-cream border border-stone-200/70 flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-white border border-stone-100 flex items-center justify-center shrink-0 overflow-hidden">
+          ${item.img
+            ? `<img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover" onerror="this.outerHTML = '<span class=\\'text-xl\\'>🌿</span>'">`
+            : '<span class="text-xl">🌿</span>'
+    }
+        </div>
+        <div class="min-w-0">
+          <div class="font-bold text-forest text-sm truncate">${item.name}</div>
+          <div class="text-xs text-stone-500 truncate">${item.tags[0] || ''} ${item.tags[1] || ''}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // 7. 複製結果與 Toast 提示
+  function copyResultText() {
+    if (!currentTopPlant) return;
+    const text = `🌿 植癒風水實驗室｜我的命定開運植物是「${currentTopPlant.name}」\n${currentTopPlant.tags.join(' ')}\n\n🧭 開運擺法：${currentTopPlant.fengshui}\n💧 養護秘訣：${currentTopPlant.care}`;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text)
+              .then(() => showToast('✅', '已複製測驗結果！'))
+              .catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      document.execCommand('copy');
+      showToast('✅', '已複製測驗結果！');
+    } catch (e) {
+      showToast('⚠️', '複製失敗，請手動選取文字');
+    }
+    document.body.removeChild(textarea);
+  }
+
+  let toastTimer = null;
+  function showToast(icon, message) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-icon').textContent = icon;
+    document.getElementById('toast-message').textContent = message;
+
+    toast.classList.remove('opacity-0', 'pointer-events-none');
+    toast.classList.add('opacity-100');
+
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('opacity-100');
+      toast.classList.add('opacity-0', 'pointer-events-none');
+    }, 2200);
+  }
+</script>
+</body>
+</html>
